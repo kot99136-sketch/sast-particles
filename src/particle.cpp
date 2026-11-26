@@ -43,3 +43,10 @@ void QuantumParticle::describe() {
 }
 
 
+// Для реализации CWE-120 - Продукт копирует входной буфер в выходной буфер, не проверяя, что размер входного буфера меньше размера выходного буфера.
+#include <cstring>
+
+void vulnerableFunction(const char* input) {
+    char buffer[10];
+    strcpy(buffer, input); 
+}
