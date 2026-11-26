@@ -6,6 +6,12 @@ on:
   pull_request:
     branches: [ main ]
 
+# ЭТОТ БЛОК РЕШАЕТ ПРОБЛЕМУ С ПРАВАМИ ДОСТУПА
+permissions:
+  contents: read
+  security-events: write
+  actions: read
+
 jobs:
   cppcheck-scan:
     runs-on: ubuntu-latest
@@ -26,7 +32,7 @@ jobs:
                    src/
 
       - name: Upload SARIF report
-        if: always() # Загружаем отчет, даже если пайплайн упал
-        uses: github/codeql-action/upload-sarif@v3
+        if: always() 
+        uses: github/codeql-action/upload-sarif@v4 # Обновил до v4
         with:
           sarif_file: cppcheck-report.sarif
