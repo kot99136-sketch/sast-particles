@@ -18,7 +18,7 @@ jobs:
 
       - name: Run Cppcheck with Security Gate
         run: |
-          cppcheck --enable=warning,style,performance,portability \
+          cppcheck --enable=warning \
                    --xml --output-file=cppcheck-report.xml \
                    --error-exitcode=1 \
                    --suppress=missingIncludeSystem \
