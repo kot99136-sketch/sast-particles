@@ -1,4 +1,4 @@
-﻿name: SAST Security Gate
+name: SAST Security Gate
 
 on:
   push:
@@ -18,15 +18,15 @@ jobs:
 
       - name: Run Cppcheck with Security Gate
         run: |
-          cppcheck --enable=warning \
-                   --xml --output-file=cppcheck-report.xml \
+          cppcheck --enable=warning,style,performance,portability \
+                   --output-format=sarif \
+                   --output-file=cppcheck-report.sarif \
                    --error-exitcode=1 \
                    --suppress=missingIncludeSystem \
                    src/
 
       - name: Upload SARIF report
-        if: always()
-        uses: actions/upload-artifact@v4
+        if: always() # Загружаем отчет, даже если пайплайн упал
+        uses: github/codeql-action/upload-sarif@v3
         with:
-          name: cppcheck-report
-          path: cppcheck-report.xml
+          sarif_file: cppcheck-report.sarif
