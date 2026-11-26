@@ -1,6 +1,5 @@
 #include "particle.h"
 
-// Particle class methods, interface/virtual class
 Particle::Particle(float x, float y, float z, float particleMass)
     : position{x, y, z}, mass{particleMass} {}
 
@@ -16,7 +15,6 @@ float Particle::kineticEnergy() {
     return 0.0f;
 }
 
-// ClassicalParticle methods
 ClassicalParticle::ClassicalParticle(float x, float y, float z, float particleMass, float vx, float vy, float vz)
     : Particle{x, y, z, particleMass}, velocity{vx, vy, vz} {}
 
@@ -31,7 +29,6 @@ void ClassicalParticle::describe() {
     std::cout << "Mass: " << getMass() << "\n";
 }
 
-// QuantumParticle methods
 QuantumParticle::QuantumParticle(float x, float y, float z, float particleMass, double particleSpin, const std::string& particleType)
     : Particle{x, y, z, particleMass}, spin{particleSpin}, type{particleType} {}
 
@@ -40,13 +37,4 @@ void QuantumParticle::describe() {
     std::cout << "Spin: " << spin << "\n";
     std::cout << "Position: " << getPosition()[0] << ", " << getPosition()[1] << ", " << getPosition()[2] << "\n";
     std::cout << "Mass: " << getMass() << "\n";
-}
-
-
-// Для реализации CWE-120 - Продукт копирует входной буфер в выходной буфер, не проверяя, что размер входного буфера меньше размера выходного буфера.
-#include <cstring>
-
-void vulnerableFunction(const char* input) {
-    char buffer[10];
-    strcpy(buffer, input); 
 }
