@@ -43,14 +43,3 @@ void QuantumParticle::describe() {
 }
 
 
-// Для ошибки CWE-120
-// Внедряем уязвимость для демонстрации CWE-120
-#include <cstring> // Для функции strcpy
-
-void vulnerableFunction(const char* input) {
-    // Создаем маленький буфер на 10 символов
-    char buffer[10];
-    // Копируем данные без проверки размера. 
-    // Если входная строка длиннее 9 символов, произойдет переполнение буфера
-    strcpy(buffer, input); 
-}
