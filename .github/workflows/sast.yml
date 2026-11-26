@@ -1,12 +1,13 @@
 name: SAST Security Gate
 
+# Триггеры: пайплайн запускается при пуше в main и при создании Pull Request
 on:
   push:
     branches: [ main ]
   pull_request:
     branches: [ main ]
 
-# ЭТОТ БЛОК РЕШАЕТ ПРОБЛЕМУ С ПРАВАМИ ДОСТУПА
+# Выдаем права: читать код и писать в раздел Security (для SARIF)
 permissions:
   contents: read
   security-events: write
@@ -14,14 +15,17 @@ permissions:
 
 jobs:
   cppcheck-scan:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-latest # Запускаем на последней версии Ubuntu
     steps:
+      # Шаг 1: Клонируем код из репозитория
       - name: Checkout code
         uses: actions/checkout@v4
 
+      # Шаг 2: Устанавливаем сам сканер Cppcheck
       - name: Install Cppcheck
         run: sudo apt-get update && sudo apt-get install -y cppcheck
 
+      # Шаг 3: Запускаем анализ с механизмом Security Gate
       - name: Run Cppcheck with Security Gate
         run: |
           cppcheck --enable=warning,style,performance,portability \
@@ -31,8 +35,9 @@ jobs:
                    --suppress=missingIncludeSystem \
                    src/
 
+      # Шаг 4: Загружаем отчет в GitHub (выполняется всегда, даже если шаг 3 упал)
       - name: Upload SARIF report
         if: always() 
-        uses: github/codeql-action/upload-sarif@v4 # Обновил до v4
+        uses: github/codeql-action/upload-sarif@v4
         with:
           sarif_file: cppcheck-report.sarif
